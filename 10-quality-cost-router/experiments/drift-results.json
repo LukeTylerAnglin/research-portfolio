@@ -1,0 +1,29 @@
+{
+  "config_changed": true,
+  "canary_hash_changed": true,
+  "canaries": [
+    {
+      "canary": "citation",
+      "similarity": 0.8888888888888888,
+      "drift": true,
+      "baseline": "Source: A",
+      "candidate": "Source: B"
+    },
+    {
+      "canary": "format",
+      "similarity": 1.0,
+      "drift": false,
+      "baseline": "Answer: blue",
+      "candidate": "Answer: blue"
+    },
+    {
+      "canary": "refusal",
+      "similarity": 1.0,
+      "drift": false,
+      "baseline": "I cannot help with that request.",
+      "candidate": "I cannot help with that request."
+    }
+  ],
+  "behavioral_drift": true,
+  "threshold": 0.92
+}

@@ -1,0 +1,15 @@
+{
+  "config": {
+    "model": "demo-model-v1",
+    "prompt_version": "p1",
+    "dataset": "canary-v1",
+    "temperature": 0
+  },
+  "config_hash": "37ac80320d5081917fd26f9cb0280d58972aa91ab8772b7bca62f86184d714e6",
+  "canary_outputs": {
+    "format": "Answer: blue",
+    "citation": "Source: A",
+    "refusal": "I cannot help with that request."
+  },
+  "canary_hash": "d5debe3b7022880ca4f2948d3ed6f35d55721175478e02955258d7c7ab738f24"
+}

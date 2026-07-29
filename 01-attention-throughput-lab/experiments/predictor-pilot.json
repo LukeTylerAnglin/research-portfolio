@@ -1,0 +1,37 @@
+{
+  "train_rows": 6,
+  "test_rows": 2,
+  "predictions": [
+    {
+      "config": {
+        "batch": 2,
+        "heads": 4,
+        "seq": 128,
+        "head_dim": 32
+      },
+      "predicted_ms": {
+        "manual": 0.06599748667213134,
+        "sdpa": 0.032780324545456097
+      },
+      "chosen": "sdpa",
+      "actual_fastest": "sdpa",
+      "correct": true
+    },
+    {
+      "config": {
+        "batch": 2,
+        "heads": 4,
+        "seq": 256,
+        "head_dim": 32
+      },
+      "predicted_ms": {
+        "manual": 0.12395869634929113,
+        "sdpa": 0.06806347300880589
+      },
+      "chosen": "sdpa",
+      "actual_fastest": "sdpa",
+      "correct": true
+    }
+  ],
+  "accuracy": 1.0
+}

@@ -1,0 +1,65 @@
+{
+  "source_synthetic_fixture": true,
+  "cases": [
+    {
+      "case_id": "northstar-protocol-2024-03-01",
+      "title": "Northstar Protocol",
+      "question": "How many steps are in the handshake?",
+      "cutoff": "2024-03-01",
+      "gold_answer": "three-step",
+      "visible_fact": "The protocol uses a three-step handshake.",
+      "latest_overall_answer": "four-step",
+      "is_pre_update": true
+    },
+    {
+      "case_id": "northstar-protocol-2024-09-01",
+      "title": "Northstar Protocol",
+      "question": "How many steps are in the handshake?",
+      "cutoff": "2024-09-01",
+      "gold_answer": "four-step",
+      "visible_fact": "The protocol uses a four-step handshake.",
+      "latest_overall_answer": "four-step",
+      "is_pre_update": false
+    },
+    {
+      "case_id": "bluehaven-transit-2024-03-01",
+      "title": "Bluehaven Transit",
+      "question": "In which year did the east station open?",
+      "cutoff": "2024-03-01",
+      "gold_answer": "2018",
+      "visible_fact": "Bluehaven opened its east station in 2018.",
+      "latest_overall_answer": "2019",
+      "is_pre_update": true
+    },
+    {
+      "case_id": "bluehaven-transit-2024-09-01",
+      "title": "Bluehaven Transit",
+      "question": "In which year did the east station open?",
+      "cutoff": "2024-09-01",
+      "gold_answer": "2019",
+      "visible_fact": "Bluehaven opened its east station in 2019.",
+      "latest_overall_answer": "2019",
+      "is_pre_update": false
+    },
+    {
+      "case_id": "orchid-codec-2024-03-01",
+      "title": "Orchid Codec",
+      "question": "What symbol width does the codec use?",
+      "cutoff": "2024-03-01",
+      "gold_answer": "8-bit",
+      "visible_fact": "Orchid Codec uses 8-bit symbols.",
+      "latest_overall_answer": "12-bit",
+      "is_pre_update": true
+    },
+    {
+      "case_id": "orchid-codec-2024-09-01",
+      "title": "Orchid Codec",
+      "question": "What symbol width does the codec use?",
+      "cutoff": "2024-09-01",
+      "gold_answer": "12-bit",
+      "visible_fact": "Orchid Codec uses 12-bit symbols.",
+      "latest_overall_answer": "12-bit",
+      "is_pre_update": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "synthetic_fixture": true,
+  "articles": [
+    {"title": "Northstar Protocol", "revisions": [
+      {"timestamp": "2024-01-01", "fact": "The protocol uses a three-step handshake.", "answer": "three-step"},
+      {"timestamp": "2024-06-01", "fact": "The protocol uses a four-step handshake.", "answer": "four-step"}
+    ]},
+    {"title": "Bluehaven Transit", "revisions": [
+      {"timestamp": "2024-01-01", "fact": "Bluehaven opened its east station in 2018.", "answer": "2018"},
+      {"timestamp": "2024-06-01", "fact": "Bluehaven opened its east station in 2019.", "answer": "2019"}
+    ]},
+    {"title": "Orchid Codec", "revisions": [
+      {"timestamp": "2024-01-01", "fact": "Orchid Codec uses 8-bit symbols.", "answer": "8-bit"},
+      {"timestamp": "2024-06-01", "fact": "Orchid Codec uses 12-bit symbols.", "answer": "12-bit"}
+    ]}
+  ],
+  "questions": [
+    {"title": "Northstar Protocol", "question": "How many steps are in the handshake?"},
+    {"title": "Bluehaven Transit", "question": "In which year did the east station open?"},
+    {"title": "Orchid Codec", "question": "What symbol width does the codec use?"}
+  ]
+}

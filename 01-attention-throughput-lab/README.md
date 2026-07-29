@@ -1,0 +1,23 @@
+# Attention Regime Predictor
+
+## Problem
+
+The fastest exact attention implementation can depend on workload shape and hardware. A single benchmark number hides those regime changes.
+
+## Proposed solution
+
+Benchmark two exact implementations, then train a small workload-aware selector to predict which is faster for held-out shapes.
+
+## Current status
+
+Local CPU MVP and pilot harness. The pilot is evidence that the experiment runs, not evidence of a publishable result or novelty.
+
+## Run
+
+```bash
+python3 src/attention_benchmark.py
+python3 src/predictor.py
+python3 src/report.py
+```
+
+See `report.md` after running the pilot. All timing claims must be taken from the generated JSON files.

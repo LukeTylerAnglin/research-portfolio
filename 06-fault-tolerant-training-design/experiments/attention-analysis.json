@@ -1,0 +1,36 @@
+{
+  "tokens": [
+    "amber",
+    "beacon",
+    "near",
+    "cobalt",
+    "river"
+  ],
+  "predicted_class": 1,
+  "class_probability": 0.9999998807907104,
+  "attention": [
+    0.0027265523094683886,
+    0.19920964539051056,
+    0.5980620384216309,
+    0.20000167191028595,
+    1.0635672254011297e-07
+  ],
+  "gradient_saliency": [
+    0.061780788004398346,
+    1.7140512466430664,
+    5.128894805908203,
+    1.7210359573364258,
+    0.16097891330718994
+  ],
+  "mask_probability_delta": [
+    1.1920928955078125e-07,
+    1.1920928955078125e-07,
+    1.1920928955078125e-07,
+    0.999999879943148,
+    1.1920928955078125e-07
+  ],
+  "attention_top_token": "near",
+  "counterfactual_top_token": "cobalt",
+  "stability_warning": true,
+  "synthetic_task": true
+}
