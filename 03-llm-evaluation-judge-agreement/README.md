@@ -19,3 +19,7 @@ python3 src/build_temporal.py
 python3 src/evaluate.py
 python3 src/report.py
 ```
+
+## Pilot paper
+
+[Read the short paper](../../papers/03-revision-time-evaluation.md) for the measured result, interpretation, and limitations.

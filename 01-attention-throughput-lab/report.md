@@ -11,8 +11,8 @@ A workload-aware selector can choose the faster exact attention implementation f
 ## Pilot result
 
 - Benchmark rows: 8
-- Median SDPA speedup over manual attention: 1.99x
-- Largest observed SDPA speedup: 2.43x at batch=2, sequence=32
+- Median SDPA speedup over manual attention: 1.96x
+- Largest observed SDPA speedup: 2.73x at batch=1, sequence=32
 - Maximum numerical difference observed: 5.36e-07
 - Held-out selector accuracy: 100% on 2 rows
 

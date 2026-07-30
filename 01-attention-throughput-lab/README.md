@@ -21,3 +21,7 @@ python3 src/report.py
 ```
 
 See `report.md` after running the pilot. All timing claims must be taken from the generated JSON files.
+
+## Pilot paper
+
+[Read the short paper](../../papers/01-attention-regime-predictor.md) for the measured result, interpretation, and limitations.

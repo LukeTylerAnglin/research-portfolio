@@ -10,8 +10,8 @@
         "head_dim": 32
       },
       "predicted_ms": {
-        "manual": 0.06599748667213134,
-        "sdpa": 0.032780324545456097
+        "manual": 0.057519406254868954,
+        "sdpa": 0.02585389302112162
       },
       "chosen": "sdpa",
       "actual_fastest": "sdpa",
@@ -25,8 +25,8 @@
         "head_dim": 32
       },
       "predicted_ms": {
-        "manual": 0.12395869634929113,
-        "sdpa": 0.06806347300880589
+        "manual": 0.11211978198844008,
+        "sdpa": 0.06379825936164707
       },
       "chosen": "sdpa",
       "actual_fastest": "sdpa",
