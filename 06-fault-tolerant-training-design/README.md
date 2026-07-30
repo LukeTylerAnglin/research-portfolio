@@ -19,3 +19,7 @@ python3 src/toy_attention.py
 python3 src/make_explorer.py
 python3 src/report.py
 ```
+
+## Pilot paper
+
+[Read the short paper](../../papers/06-counterfactual-attention-stability.md) for the measured result, interpretation, and limitations.

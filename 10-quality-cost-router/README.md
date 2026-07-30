@@ -19,3 +19,7 @@ python3 src/pilot.py
 python3 src/report.py
 python3 -m pytest -q tests
 ```
+
+## Pilot paper
+
+[Read the short paper](../../papers/10-reproducibility-drift-detector.md) for the measured result, interpretation, and limitations.

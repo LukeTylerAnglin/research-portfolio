@@ -4,6 +4,17 @@ I build small, reproducible studies around the systems problems that make AI use
 
 These are independent research prototypes—not peer-reviewed publications and not claims of frontier-scale infrastructure. Each project separates measured results from proposed next steps and includes code, experiment outputs, citations, and limitations.
 
+## Pilot papers and main findings
+
+The four completed pilots now have short, evidence-linked papers in [`papers/`](papers/). The remaining six projects are research briefs and do not yet have measured findings.
+
+| Study | Main finding | Evidence | Paper |
+|---|---|---|---|
+| Attention Regime Predictor | SDPA was faster than the local manual implementation in all eight CPU rows, with a 1.96x median speedup; the selector chose the faster path on both held-out rows. | 8 benchmark rows; 2 held-out rows | [Read](papers/01-attention-regime-predictor.md) |
+| Revision-Time Evaluation | The timestamp-aware index was correct on all six synthetic cases; the future-leaking index failed all three pre-update cases. | 3 articles; 6 cases | [Read](papers/03-revision-time-evaluation.md) |
+| Counterfactual Attention Stability | The highest-attention token differed from the highest masking-effect token, triggering a warning despite a near-certain prediction. | 1 synthetic classifier example | [Read](papers/06-counterfactual-attention-stability.md) |
+| Reproducibility Drift Detector | The detector identified prompt/configuration drift and isolated the changed citation canary while format and refusal remained stable. | 3 canaries; 0.92 threshold | [Read](papers/10-reproducibility-drift-detector.md) |
+
 ## Current studies
 
 | Project | Research question | Pilot |
@@ -12,13 +23,6 @@ These are independent research prototypes—not peer-reviewed publications and n
 | [Revision-Time Evaluation](03-llm-evaluation-judge-agreement/) | Can timestamped revisions expose future-data leakage hidden by static benchmarks? | Synthetic temporal benchmark |
 | [Counterfactual Attention Stability](06-fault-tolerant-training-design/) | Can a tool warn when attention and output sensitivity disagree? | Synthetic attention model and explorer |
 | [Reproducibility Drift Detector](10-quality-cost-router/) | Can manifests and canaries detect declared and behavioral experiment drift? | Deterministic local pilot |
-
-## What is measured so far
-
-- Attention: 1.97x median local CPU SDPA speedup in the latest pilot; 100% selector accuracy on two held-out configurations.
-- Temporal evaluation: temporal index 100% accurate; future-leaking index 0% accurate on three pre-update synthetic cases.
-- Attention stability: warning triggered when top attention and top masking-effect tokens diverged.
-- Drift detection: configuration and behavioral drift both detected in the local canary pilot.
 
 ## Reproduce
 
