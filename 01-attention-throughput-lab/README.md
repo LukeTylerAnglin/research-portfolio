@@ -20,8 +20,13 @@ python3 src/predictor.py
 python3 src/report.py
 ```
 
-See `report.md` after running the pilot. All timing claims must be taken from the generated JSON files.
+See [`report.md`](report.md) after running the pilot. All timing claims must be taken from the generated JSON files in [`experiments/`](experiments/).
 
-## Pilot paper
+## Artifact locations
 
-[Read the short paper](../../papers/01-attention-regime-predictor.md) for the measured result, interpretation, and limitations.
+- [Source and tests](src/)
+- [Experiment outputs](experiments/)
+- [Measured report](report.md)
+- [Markdown paper](../papers/01-attention-regime-predictor.md)
+- [PDF paper](../output/pdf/01-attention-regime-predictor.pdf)
+- [LaTeX source](../papers/latex/01-attention-regime-predictor.tex)

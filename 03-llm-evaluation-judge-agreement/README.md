@@ -20,6 +20,12 @@ python3 src/evaluate.py
 python3 src/report.py
 ```
 
-## Pilot paper
+## Artifact locations
 
-[Read the short paper](../../papers/03-revision-time-evaluation.md) for the measured result, interpretation, and limitations.
+- [Source](src/)
+- [Fixtures](fixtures/)
+- [Experiment outputs](experiments/)
+- [Measured report](report.md)
+- [Markdown paper](../papers/03-revision-time-evaluation.md)
+- [PDF paper](../output/pdf/03-revision-time-evaluation.pdf)
+- [LaTeX source](../papers/latex/03-revision-time-evaluation.tex)
