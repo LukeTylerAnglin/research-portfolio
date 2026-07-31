@@ -23,6 +23,7 @@ python3 -m pytest -q tests
 ## Artifact locations
 
 - [Source](src/) and [tests](tests/)
+- [Research brief](research-brief.md) and [citations](CITATIONS.md)
 - [Experiment outputs](experiments/)
 - [Measured report](report.md)
 - [Markdown paper](../papers/10-reproducibility-drift-detector.md)

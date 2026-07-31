@@ -23,6 +23,7 @@ python3 src/report.py
 ## Artifact locations
 
 - [Source](src/)
+- [Research brief](research-brief.md) and [citations](CITATIONS.md)
 - [Experiment output](experiments/)
 - [Measured report](report.md)
 - [Interactive explorer](figures/attention-stability-explorer.html)

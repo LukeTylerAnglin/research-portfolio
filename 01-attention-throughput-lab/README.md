@@ -25,6 +25,7 @@ See [`report.md`](report.md) after running the pilot. All timing claims must be 
 ## Artifact locations
 
 - [Source and tests](src/)
+- [Research brief](research-brief.md) and [citations](CITATIONS.md)
 - [Experiment outputs](experiments/)
 - [Measured report](report.md)
 - [Markdown paper](../papers/01-attention-regime-predictor.md)
