@@ -6,7 +6,7 @@ These are independent research prototypes—not peer-reviewed publications and n
 
 ## Pilot papers and main findings
 
-The four completed pilots now have short, evidence-linked papers in [`papers/`](papers/). The remaining six projects are research briefs and do not yet have measured findings.
+The four completed pilots now have short, evidence-linked papers in [`papers/`](papers/). Each is available as a quick-reading Markdown paper and a compiled LaTeX PDF; the editable sources are linked from [`papers/README.md`](papers/README.md). The remaining six projects are research briefs and do not yet have measured findings.
 
 | Study | Main finding | Evidence | Paper |
 |---|---|---|---|

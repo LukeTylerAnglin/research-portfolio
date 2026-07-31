@@ -1,0 +1,80 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{researchpapers}[2026/07/30 Shared style for independent pilot papers]
+
+\RequirePackage[letterpaper,top=0.78in,bottom=0.72in,left=0.76in,right=0.76in]{geometry}
+\RequirePackage{lmodern}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{microtype}
+\RequirePackage{amsmath}
+\RequirePackage{booktabs}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{multicol}
+\RequirePackage{xcolor}
+\RequirePackage{hyperref}
+
+\definecolor{paperink}{HTML}{1B1C1F}
+\definecolor{papergray}{HTML}{62666B}
+\definecolor{paperline}{HTML}{D9D8D2}
+\definecolor{paperaccent}{HTML}{355C55}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=paperaccent,
+  citecolor=paperaccent,
+  urlcolor=paperaccent,
+  pdftitle={Independent AI Research Pilot},
+  pdfauthor={Luke Anglin}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{papergray}INDEPENDENT AI RESEARCH}
+\fancyhead[R]{\footnotesize\color{papergray}LUKE ANGLIN}
+\fancyfoot[C]{\footnotesize\color{papergray}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\columnsep}{0.28in}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=1.15em,itemsep=1pt,topsep=2pt,parsep=0pt}
+
+\titleformat{\section}{\large\bfseries\color{paperink}}{\thesection}{0.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{paperink}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt minus 1pt}{3pt}
+
+\renewenvironment{abstract}{%
+  \small
+  \begin{center}
+    \textbf{Abstract}\par\vspace{2pt}
+  \end{center}
+  \quotation\small
+}{\endquotation}
+
+\newcommand{\paperstatus}{%
+  \vspace{2pt}\noindent\textcolor{papergray}{\small Independent pilot paper \textbar{} Not peer-reviewed}\par
+}
+
+\newcommand{\findingbox}[1]{%
+  \vspace{3pt}
+  \noindent\fcolorbox{paperline}{papergray!7}{%
+    \parbox{0.94\columnwidth}{\small\textbf{Main finding.} #1}%
+  }
+  \vspace{4pt}
+}
+
+\newcommand{\repro}[1]{%
+  \vspace{2pt}\noindent\textbf{Reproduction.} #1\par
+}
+
+\newcommand{\paperend}{%
+  \vfill
+  \begin{center}
+    \scriptsize\color{papergray}Code, experiment outputs, and limitations are included in the accompanying repository.
+  \end{center}
+}

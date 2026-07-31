@@ -1,0 +1,87 @@
+\documentclass[10pt]{article}
+\usepackage{researchpapers}
+
+\title{\vspace{-1.0em}\textbf{Reproducibility Drift Detector:}\\[-2pt]
+  \large Separating Configuration and Behavioral Change}
+\author{Luke Anglin\\[-1pt]\small Independent AI Research Portfolio}
+\date{\small July 2026}
+
+\begin{document}
+\maketitle
+\paperstatus
+
+\begin{abstract}
+LLM experiments can change silently when prompts, models, datasets, judges, or provider behavior changes. This pilot combines a manifest hash with deterministic canary outputs and evaluates a baseline configuration against a candidate configuration. The prompt version changes from \texttt{p1} to \texttt{p2}, producing a different configuration hash. Among three canaries, the citation output changes from ``Source: A'' to ``Source: B,'' while the format and refusal canaries remain identical. With a similarity threshold of 0.92, the detector flags the citation canary and reports behavioral drift. The result shows that declared configuration drift and observed behavioral drift are related but distinct signals. It does not establish detection performance for real providers or semantic equivalence.
+\end{abstract}
+
+\begin{multicols}{2}
+\section{Research question}
+
+Can a canonical experiment manifest plus behavioral canaries distinguish declared configuration drift from observed output drift?
+
+The practical problem is reproducibility drift: an experiment may be rerun successfully while its effective inputs or behavior have changed enough to alter the conclusion.
+
+\section{Method}
+
+The pilot compared two deterministic manifests. Both used \texttt{demo-model-v1}, \texttt{canary-v1}, and temperature 0, but the prompt version changed from \texttt{p1} to \texttt{p2}. Each manifest recorded its configuration hash and outputs for three canaries:
+
+\begin{itemize}
+  \item Format: \texttt{Answer: blue}.
+  \item Citation: baseline ``Source: A,'' candidate ``Source: B.''
+  \item Refusal: ``I cannot help with that request.''
+\end{itemize}
+
+The detector first compared configuration and canary hashes. It then compared each baseline/candidate canary using a string-similarity threshold of 0.92.
+
+\section{Main finding}
+
+\findingbox{The detector identified both a declared configuration change and a targeted behavioral change, while leaving two stable canaries unflagged.}
+
+The recorded results were:
+\begin{itemize}
+  \item Configuration changed: \textbf{true}.
+  \item Canary hash changed: \textbf{true}.
+  \item Behavioral drift detected: \textbf{true}.
+  \item Citation similarity: \textbf{0.889}, below the 0.92 threshold.
+  \item Format similarity: \textbf{1.000}; drift not flagged.
+  \item Refusal similarity: \textbf{1.000}; drift not flagged.
+\end{itemize}
+
+The result shows that a single changed behavior can be isolated rather than hidden inside one aggregate pass/fail result.
+
+\section{Interpretation}
+
+The manifest and canary views answer different questions. The manifest identifies declared changes, such as a prompt-version update. The canaries test whether the system's observed outputs changed, including changes that might not be represented in the declared configuration.
+
+The pilot supports a useful engineering pattern: record both what was supposed to change and what actually changed. This gives a reviewer a compact audit trail and points directly to the affected behavior.
+
+\section{Limitations}
+
+All outputs in this pilot are deterministic strings. String similarity is not semantic equivalence, and a canary suite can miss hidden provider changes that preserve the selected outputs. The threshold is illustrative, not universal. The pilot does not measure false alarms, missed drift, detection delay, model-provider variability, or conclusion reversals in a real LLM experiment.
+
+\section{Next study}
+
+The next version should replay real model or provider evaluations over time, add semantic and structured-output checks, and measure false alarms, missed drift, detection delay, and conclusion reversals. Canary selection should be treated as part of the experimental design rather than as a fixed afterthought.
+
+\section{Reproduction}
+
+From the project directory:
+\begin{samepage}
+\begin{verbatim}
+python3 src/pilot.py
+python3 src/report.py
+python3 -m pytest -q tests
+\end{verbatim}
+\end{samepage}
+
+\section{References}
+
+\begin{itemize}
+  \item \href{https://arxiv.org/abs/2211.09110}{Liang et al., HELM}.
+  \item \href{https://neurips.cc/public/guides/PaperChecklist}{NeurIPS Paper Checklist}.
+  \item \href{https://platform.openai.com/docs/api-reference/evals}{OpenAI Evals API}.
+\end{itemize}
+
+\paperend
+\end{multicols}
+\end{document}
