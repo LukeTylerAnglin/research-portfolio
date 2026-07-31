@@ -20,6 +20,11 @@ python3 src/report.py
 python3 -m pytest -q tests
 ```
 
-## Pilot paper
+## Artifact locations
 
-[Read the short paper](../../papers/10-reproducibility-drift-detector.md) for the measured result, interpretation, and limitations.
+- [Source](src/) and [tests](tests/)
+- [Experiment outputs](experiments/)
+- [Measured report](report.md)
+- [Markdown paper](../papers/10-reproducibility-drift-detector.md)
+- [PDF paper](../output/pdf/10-reproducibility-drift-detector.pdf)
+- [LaTeX source](../papers/latex/10-reproducibility-drift-detector.tex)

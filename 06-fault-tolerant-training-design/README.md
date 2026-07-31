@@ -20,6 +20,12 @@ python3 src/make_explorer.py
 python3 src/report.py
 ```
 
-## Pilot paper
+## Artifact locations
 
-[Read the short paper](../../papers/06-counterfactual-attention-stability.md) for the measured result, interpretation, and limitations.
+- [Source](src/)
+- [Experiment output](experiments/)
+- [Measured report](report.md)
+- [Interactive explorer](figures/attention-stability-explorer.html)
+- [Markdown paper](../papers/06-counterfactual-attention-stability.md)
+- [PDF paper](../output/pdf/06-counterfactual-attention-stability.pdf)
+- [LaTeX source](../papers/latex/06-counterfactual-attention-stability.tex)

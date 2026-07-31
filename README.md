@@ -4,16 +4,28 @@ I build small, reproducible studies around the systems problems that make AI use
 
 These are independent research prototypes—not peer-reviewed publications and not claims of frontier-scale infrastructure. Each project separates measured results from proposed next steps and includes code, experiment outputs, citations, and limitations.
 
+## Repository map
+
+| If you want to... | Start here |
+|---|---|
+| See every paper and artifact location | [`papers/README.md`](papers/README.md) |
+| Read the findings quickly | [`papers/`](papers/) |
+| Download the paper PDFs | [`output/pdf/`](output/pdf/) |
+| Edit or recompile the papers | [`papers/latex/`](papers/latex/) |
+| Reproduce a pilot | Open its project README in [`Current studies`](#current-studies) |
+| Inspect measured outputs | Open that project’s `experiments/` folder |
+| Review the generated report | Open that project’s `report.md` |
+
 ## Pilot papers and main findings
 
 The four completed pilots now have short, evidence-linked papers in [`papers/`](papers/). Each is available as a quick-reading Markdown paper and a compiled LaTeX PDF; the editable sources are linked from [`papers/README.md`](papers/README.md). The remaining six projects are research briefs and do not yet have measured findings.
 
-| Study | Main finding | Evidence | Paper |
-|---|---|---|---|
-| Attention Regime Predictor | SDPA was faster than the local manual implementation in all eight CPU rows, with a 1.96x median speedup; the selector chose the faster path on both held-out rows. | 8 benchmark rows; 2 held-out rows | [Read](papers/01-attention-regime-predictor.md) |
-| Revision-Time Evaluation | The timestamp-aware index was correct on all six synthetic cases; the future-leaking index failed all three pre-update cases. | 3 articles; 6 cases | [Read](papers/03-revision-time-evaluation.md) |
-| Counterfactual Attention Stability | The highest-attention token differed from the highest masking-effect token, triggering a warning despite a near-certain prediction. | 1 synthetic classifier example | [Read](papers/06-counterfactual-attention-stability.md) |
-| Reproducibility Drift Detector | The detector identified prompt/configuration drift and isolated the changed citation canary while format and refusal remained stable. | 3 canaries; 0.92 threshold | [Read](papers/10-reproducibility-drift-detector.md) |
+| Study | Main finding | Evidence | Markdown | PDF |
+|---|---|---|---|---|
+| Attention Regime Predictor | SDPA was faster than the local manual implementation in all eight CPU rows, with a 1.96x median speedup; the selector chose the faster path on both held-out rows. | 8 benchmark rows; 2 held-out rows | [Read](papers/01-attention-regime-predictor.md) | [PDF](output/pdf/01-attention-regime-predictor.pdf) |
+| Revision-Time Evaluation | The timestamp-aware index was correct on all six synthetic cases; the future-leaking index failed all three pre-update cases. | 3 articles; 6 cases | [Read](papers/03-revision-time-evaluation.md) | [PDF](output/pdf/03-revision-time-evaluation.pdf) |
+| Counterfactual Attention Stability | The highest-attention token differed from the highest masking-effect token, triggering a warning despite a near-certain prediction. | 1 synthetic classifier example | [Read](papers/06-counterfactual-attention-stability.md) | [PDF](output/pdf/06-counterfactual-attention-stability.pdf) |
+| Reproducibility Drift Detector | The detector identified prompt/configuration drift and isolated the changed citation canary while format and refusal remained stable. | 3 canaries; 0.92 threshold | [Read](papers/10-reproducibility-drift-detector.md) | [PDF](output/pdf/10-reproducibility-drift-detector.pdf) |
 
 ## Current studies
 
