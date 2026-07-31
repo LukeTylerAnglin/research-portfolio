@@ -1,0 +1,82 @@
+\documentclass[10pt]{article}
+\usepackage{researchpapers}
+
+\title{\vspace{-1.0em}\textbf{Attention Regime Predictor:}\\[-2pt]
+  \large A Small CPU Pilot of Workload-Aware Selection}
+\author{Luke Anglin\\[-1pt]\small Independent AI Research Portfolio}
+\date{\small July 2026}
+
+\begin{document}
+\maketitle
+\paperstatus
+
+\begin{abstract}
+Attention performance is often summarized with a single benchmark number even though latency can vary with batch size, sequence length, head count, hardware, and implementation. This pilot measures a manually written exact-attention implementation against PyTorch scaled dot-product attention (SDPA) on eight CPU workload configurations, then tests a small selector on two held-out configurations. In the latest recorded run, SDPA is faster in all eight measured rows, with a median speedup of 1.96x and a maximum observed speedup of 2.73x. The outputs remain numerically close, with a largest observed absolute difference of $5.36 \times 10^{-7}$. The selector chooses SDPA on both held-out rows. These results validate the measurement and selection workflow, but the small CPU-only experiment does not establish a general hardware-aware policy or a publishable systems result.
+\end{abstract}
+
+\begin{multicols}{2}
+\section{Research question}
+
+Can a workload-aware selector choose the faster of two exact attention implementations for an unseen workload shape?
+
+The practical motivation is simple: an implementation that is faster for one shape may not be the fastest for another. A benchmark that reports only one configuration can hide that behavior.
+
+\section{Method}
+
+The experiment compared a manually written exact-attention path with PyTorch SDPA using Python 3.11, PyTorch 2.11.0, four CPU threads, and the local CPU device. The benchmark varied batch size across 1 and 2 and sequence length across 32, 64, 128, and 256. Each row recorded five timing samples for each implementation and compared the resulting outputs.
+
+The selector used six benchmark rows for training and held out two rows for evaluation. It predicted the latency of each implementation from the workload configuration and selected the predicted faster path.
+
+\section{Main finding}
+
+\findingbox{SDPA was faster in every measured configuration, and the small selector selected SDPA on both held-out rows.}
+
+The latest run produced:
+\begin{itemize}
+  \item Median speedup over manual attention: \textbf{1.96x}.
+  \item Largest speedup: \textbf{2.73x} at batch 1 and sequence length 32.
+  \item Largest observed absolute output difference: $\mathbf{5.36 \times 10^{-7}}$.
+  \item Held-out selector accuracy: \textbf{2/2 rows, or 100\%}.
+\end{itemize}
+
+The result supports a narrow conclusion: even this small local benchmark can expose a consistent implementation difference and provide enough signal for a simple held-out selector in the tested workload range.
+
+\section{Interpretation}
+
+The pilot is more useful as a measurement protocol than as a claim that SDPA is universally faster. It demonstrates the shape of evidence needed for a systems study: controlled inputs, repeated timing, numerical-equivalence checks, a held-out selection test, and an explicit hardware record.
+
+The selector result is encouraging but weakly supported because the test set contains only two rows and the benchmark covers one CPU environment. The exact speedup is also sensitive to local timing noise, as shown by rerunning the same pilot. A stronger result would require more shapes, more machines, GPU measurements, repeated trials across controlled machine states, and a selector tested on workload regimes not represented in training.
+
+\section{Limitations}
+
+This is a local CPU pilot with two implementations, eight configurations, and two held-out selector rows. Timing is sensitive to thread scheduling and machine load. No GPU kernel counters, memory measurements, or cross-hardware results were collected. The experiment does not establish novelty, production throughput, or a universal dispatch policy.
+
+\section{Next study}
+
+The next version should expand the workload grid, repeat measurements across controlled machine states, add GPU hardware, and compare the selector against fixed implementation choices. The key outcome should be selection regret on held-out shapes and hardware, not training-set accuracy alone.
+
+\section{Reproduction}
+
+From the project directory:
+\begin{samepage}
+\begin{verbatim}
+python3 src/attention_benchmark.py \\
+  --output experiments/attention-pilot.json
+python3 src/predictor.py \\
+  --input experiments/attention-pilot.json \\
+  --output experiments/predictor-pilot.json
+python3 src/report.py
+\end{verbatim}
+\end{samepage}
+
+\section{References}
+
+\begin{itemize}
+  \item Dao et al., \href{https://arxiv.org/abs/2205.14135}{FlashAttention}.
+  \item Dao, \href{https://arxiv.org/abs/2307.08691}{FlashAttention-2}.
+  \item \href{https://riunet.upv.es/server/api/core/bitstreams/b526e9a5-a773-4e2f-8a2a-6febd6effdb6/content}{Attention-kernel autotuning study}.
+\end{itemize}
+
+\paperend
+\end{multicols}
+\end{document}

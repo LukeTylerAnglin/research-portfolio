@@ -1,0 +1,85 @@
+\documentclass[10pt]{article}
+\usepackage{researchpapers}
+
+\title{\vspace{-1.0em}\textbf{Counterfactual Attention Stability:}\\[-2pt]
+  \large A Warning Pilot for Misleading Attention Visualizations}
+\author{Luke Anglin\\[-1pt]\small Independent AI Research Portfolio}
+\date{\small July 2026}
+
+\begin{document}
+\maketitle
+\paperstatus
+
+\begin{abstract}
+Attention visualizations are easy to read as explanations even when the most attended token is not the token that most affects a model's output. This pilot builds a small synthetic attention classifier and compares attention weights, gradient saliency, and token-masking effects. The model assigns a near-certain probability to its predicted class, and the token receiving the most attention is \texttt{near}. However, masking \texttt{cobalt} produces the largest output change. The resulting disagreement triggers a stability warning. The experiment demonstrates a concrete diagnostic artifact: high confidence and high attention concentration do not, by themselves, establish that the highlighted token is causally important. The pilot is a mechanism test, not evidence about frontier models or a validated human-facing explanation method.
+\end{abstract}
+
+\begin{multicols}{2}
+\section{Research question}
+
+Can a tool warn when the token receiving the most attention differs from the token with the largest counterfactual output effect?
+
+The goal is not to prove that attention is never useful. It is to prevent a visualization from silently presenting attention as a causal explanation when a simple intervention tells a different story.
+
+\section{Method}
+
+The pilot used a five-token synthetic example: \texttt{amber}, \texttt{beacon}, \texttt{near}, \texttt{cobalt}, and \texttt{river}. A small custom attention classifier produced a class prediction and three inspection signals:
+
+\begin{enumerate}[leftmargin=1.35em,itemsep=1pt,topsep=2pt]
+  \item Attention weights over tokens.
+  \item Gradient-based saliency.
+  \item The change in predicted probability after masking each token.
+\end{enumerate}
+
+The warning rule fired when the highest-attention token and highest masking-effect token differed. The result was also rendered in an interactive HTML explorer.
+
+\section{Main finding}
+
+\findingbox{The highest-attention token differed from the highest masking-effect token, triggering a warning despite a near-certain prediction.}
+
+The recorded analysis showed:
+\begin{itemize}
+  \item Predicted class probability: \textbf{0.9999999}.
+  \item Highest-attention token: \textbf{\texttt{near}}, with attention weight approximately \textbf{0.598}.
+  \item Highest gradient-saliency token: \textbf{\texttt{near}}.
+  \item Highest masking-effect token: \textbf{\texttt{cobalt}}, with probability delta approximately \textbf{1.000}.
+  \item Stability warning: \textbf{triggered}.
+\end{itemize}
+
+The pilot therefore produces a concrete counterexample to the assumption that the most attended token is automatically the most output-relevant token.
+
+\section{Interpretation}
+
+The warning is useful as a review cue. It does not decide which explanation is correct, and it does not turn masking into a complete causal analysis. It tells the user that at least two inspection methods disagree and that the visualization should be treated cautiously.
+
+This result also shows why confidence is not enough. The classifier was almost certain about its prediction while the attention leader and masking-effect leader diverged. A confident prediction can still have an ambiguous explanation.
+
+\section{Limitations}
+
+The pilot uses one synthetic example, one custom attention layer, one seed, and one masking intervention. Attention, gradients, and masking effects are not interchangeable measures of causality. No language-model benchmark, multiple-model comparison, or user comprehension study was conducted.
+
+\section{Next study}
+
+The next version should evaluate many examples and seeds across several small language models, quantify how often the warning fires, and compare warnings with human judgments about explanation quality. The goal is to measure whether the diagnostic improves review decisions, not to declare one attribution method universally correct.
+
+\section{Reproduction}
+
+From the project directory:
+\begin{samepage}
+\begin{verbatim}
+python3 src/toy_attention.py
+python3 src/make_explorer.py
+python3 src/report.py
+\end{verbatim}
+\end{samepage}
+
+\section{References}
+
+\begin{itemize}
+  \item \href{https://arxiv.org/abs/1902.10186}{Jain and Wallace, Attention is not Explanation}.
+  \item \href{https://arxiv.org/abs/1908.04626}{Wiegreffe and Pinter, Attention is not not Explanation}.
+\end{itemize}
+
+\paperend
+\end{multicols}
+\end{document}

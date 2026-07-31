@@ -1,0 +1,80 @@
+\documentclass[10pt]{article}
+\usepackage{researchpapers}
+
+\title{\vspace{-1.0em}\textbf{Revision-Time Evaluation:}\\[-2pt]
+  \large Exposing Future Leakage in a Synthetic Temporal Benchmark}
+\author{Luke Anglin\\[-1pt]\small Independent AI Research Portfolio}
+\date{\small July 2026}
+
+\begin{document}
+\maketitle
+\paperstatus
+
+\begin{abstract}
+Static evaluation can hide whether a system answers according to the knowledge available at a historical cutoff. This pilot constructs a small revision-aware benchmark from three synthetic articles, each with a pre-update and post-update fact, and evaluates two retrieval policies: a temporal index that respects the requested cutoff and a future-leaking index that always uses the latest revision. The temporal index answers all six cases correctly, while the future-leaking index answers only half overall and fails all three pre-update cases. The result demonstrates, in a controlled fixture, that preserving revision timestamps changes the evaluation question from ``does the system know the latest fact?'' to ``does the system know the fact available at the requested time?'' It does not measure real model memorization or Wikipedia-scale retrieval quality.
+\end{abstract}
+
+\begin{multicols}{2}
+\section{Research question}
+
+Can a benchmark that preserves revision timestamps expose future-data leakage that a static snapshot hides?
+
+This matters for historical evaluation, knowledge-cutoff analysis, and any system expected to answer questions using only information available at a specified time.
+
+\section{Method}
+
+The pilot used three synthetic articles: Northstar Protocol, Bluehaven Transit, and Orchid Codec. Each article had a fact that changed between two revisions. For each article, the benchmark generated one case before the update and one case after the update, producing six cases total.
+
+The temporal index selected the latest revision at or before the case cutoff. The future-leaking index selected the latest revision overall, including revisions that occurred after the requested cutoff. Each answer was compared with the case's cutoff-specific gold answer.
+
+\section{Main finding}
+
+\findingbox{A timestamp-aware index answered every synthetic cutoff case correctly, while the future-leaking index failed every pre-update case.}
+
+The measured results were:
+\begin{itemize}
+  \item Temporal index overall accuracy: \textbf{6/6, or 100\%}.
+  \item Future-leaking index overall accuracy: \textbf{3/6, or 50\%}.
+  \item Temporal index pre-update accuracy: \textbf{3/3, or 100\%}.
+  \item Future-leaking index pre-update accuracy: \textbf{0/3, or 0\%}.
+  \item Future-leakage errors: \textbf{3}.
+\end{itemize}
+
+The failure mode is clean: when asked about an earlier cutoff, the future-leaking index returns the later fact and therefore answers with information that was not yet available.
+
+\section{Interpretation}
+
+The pilot shows why a static corpus can be insufficient for temporal evaluation. A system can appear correct when judged against the latest snapshot while still failing a historical question. A revision-aware benchmark makes the information boundary explicit and produces a direct test for future-data leakage.
+
+The contribution at this stage is a testable evaluation construction, not a claim about language-model behavior. The next credible experiment should use a small real Wikimedia sample with revision provenance, then evaluate retrieval and language-model systems under temporal splits.
+
+\section{Limitations}
+
+The fixture contains only three fictional articles and two revisions per article. The pilot does not measure model memorization, retrieval ranking, answer generation, contamination in pretraining data, or real-world knowledge drift. It also does not compare alternative temporal retrieval designs.
+
+\section{Next study}
+
+The next version should sample real Wikimedia revisions with provenance metadata, create temporal train and test splits, and evaluate both retrieval and answer generation. It should also measure how often static evaluation reverses the ranking of systems relative to cutoff-correct evaluation.
+
+\section{Reproduction}
+
+From the project directory:
+\begin{samepage}
+\begin{verbatim}
+python3 src/build_temporal.py
+python3 src/evaluate.py
+python3 src/report.py
+\end{verbatim}
+\end{samepage}
+
+\section{References}
+
+\begin{itemize}
+  \item \href{https://meta.wikimedia.org/wiki/Data_dumps/What%27s_available_for_download}{Wikimedia dump formats}.
+  \item \href{https://ojs.aaai.org/index.php/AAAI/article/view/29822}{LatestEval}.
+  \item \href{https://arxiv.org/abs/2502.17521}{Dynamic benchmark survey}.
+\end{itemize}
+
+\paperend
+\end{multicols}
+\end{document}
