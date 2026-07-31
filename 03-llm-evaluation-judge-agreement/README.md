@@ -23,6 +23,7 @@ python3 src/report.py
 ## Artifact locations
 
 - [Source](src/)
+- [Research brief](research-brief.md) and [citations](CITATIONS.md)
 - [Fixtures](fixtures/)
 - [Experiment outputs](experiments/)
 - [Measured report](report.md)
